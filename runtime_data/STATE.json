@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "goal": "Operate a clean oh-my-memory runtime root.",
+  "current_focus": "OMM 2.1 uses runtime_data/store as the canonical store.",
+  "completed": [],
+  "open_questions": []
+}

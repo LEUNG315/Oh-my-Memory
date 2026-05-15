@@ -1,0 +1,6 @@
+include LICENSE README.md PKG-INFO setup.cfg pyproject.toml
+recursive-include docs *.md *.json
+recursive-include config *.example
+recursive-include scripts *.sh
+recursive-include runtime_data *.md *.json *.jsonl *.py
+recursive-include tests *.py

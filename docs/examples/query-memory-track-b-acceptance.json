@@ -1,0 +1,7 @@
+{
+  "query": "track b acceptance",
+  "expectations": [
+    "returns bounded retrieval summary",
+    "does not emit full reasoning chain"
+  ]
+}

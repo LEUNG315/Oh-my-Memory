@@ -1,0 +1,43 @@
+from __future__ import annotations
+
+from typing import Protocol
+
+from omm.memory.model import ArtifactRecord, ContextRequest, EvidenceItem, FactRecord, QueryRequest, RuleRecord, TurnRecord
+
+
+class TurnStore(Protocol):
+    """Canonical storage for turn and session events."""
+
+    def write_turn(self, turn: TurnRecord) -> None: ...
+    def list_recent_turns(self, *, session_id: str = "", limit: int = 20) -> list[TurnRecord]: ...
+
+
+class KnowledgeStore(Protocol):
+    """Storage for stable knowledge objects."""
+
+    def write_fact(self, fact: FactRecord) -> None: ...
+    def write_rule(self, rule: RuleRecord) -> None: ...
+    def list_relevant_facts(self, request: QueryRequest) -> list[FactRecord]: ...
+    def list_relevant_rules(self, request: ContextRequest) -> list[RuleRecord]: ...
+
+
+class ArtifactStore(Protocol):
+    """Storage for derived artifacts such as plans, summaries, and transcripts."""
+
+    def write_artifact(self, artifact: ArtifactRecord) -> None: ...
+    def list_relevant_artifacts(self, request: ContextRequest) -> list[ArtifactRecord]: ...
+
+
+class SearchIndex(Protocol):
+    """Search adapter for lexical / hybrid evidence recall."""
+
+    def query(self, request: QueryRequest) -> list[EvidenceItem]: ...
+    def rebuild(self) -> None: ...
+
+
+class HealthStore(Protocol):
+    """Maintenance and health reporting for the memory kernel."""
+
+    def health_check(self) -> dict[str, object]: ...
+    def consolidate(self) -> dict[str, object]: ...
+    def archive_before(self, *, before_date: str) -> int: ...
